@@ -17,20 +17,14 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-function formatTime(seconds) {
-  var s = Number(seconds || 0);
-  var mm = String(Math.floor(s / 60));
-  while (mm.length < 2) mm = "0" + mm;
-  var ss = String(s % 60);
-  while (ss.length < 2) ss = "0" + ss;
-  return mm + ":" + ss;
-}
 
 function buildMailHtml(data) {
   console.log("[QCM] buildMailHtml - completed:", data && data.completed, "elapsedTime:", data && data.elapsedTime);
-  var completed = data && data.completed ? "Oui" : "Non";
-  var elapsed = formatTime(data && data.elapsedTime);
-  var scores = (data && Array.isArray(data.scores)) ? data.scores : [];
+  var elapsed = (data && data.elapsedTime) ? data.elapsedTime : "00:00";
+  var scores = (data && Array.isArray(data.scores) && data.scores.length) ? data.scores : [];
+  if (!scores.length && data && (data.score !== undefined || data.totalScore !== undefined)) {
+    scores = [{ name: "Score", value: (data.score || 0) + " / " + (data.totalScore || 0) }];
+  }
   var questions = (data && Array.isArray(data.questions)) ? data.questions : [];
   console.log("[QCM] scores:", scores.length, "questions:", questions.length);
 
@@ -81,7 +75,7 @@ function buildMailHtml(data) {
     "<div style=\"border:1px solid #e5e7eb;border-radius:8px;padding:16px\">" +
     "<div style=\"font-size:16px;font-weight:700;margin-bottom:10px\">Résultats du QCM</div>" +
     "<div style=\"font-size:13px;margin-bottom:12px\">" +
-    "<div><b>Terminé :</b> " + completed + "</div>" +
+    "<div><b>QCM terminé</b></div>" +
     "<div><b>Temps :</b> " + escapeHtml(elapsed) + "</div>" +
     "<div><b>Bonnes réponses :</b> " + correctCount + "/" + total + "</div>" +
     "</div>" +
