@@ -1,6 +1,6 @@
 var EMAILJS_USER_ID = "nsPofRm3qrcRhxgTA";
 var SERVICE_ID = "service_lkkwp4f";
-var TEMPLATE_ID = "template_74maygs";
+var TEMPLATE_ID = "template_h60cloj";
 var TO_EMAIL = "antoinegillesapb@gmail.com";
 
 console.log("[QCM] Script demarre");
